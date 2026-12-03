@@ -33,9 +33,9 @@ OSV-Scanner over the whole `gradle.lockfile`. It stops at the first failure.
 | `scripts/` | The single definition of the quality gates (`Check.java`), the Gradle launcher and the factory's dependency tool. |
 | `docs/` | Architecture, decisions (ADRs), testing, security, project record, stack. |
 | `gradle/wrapper/` | The Gradle wrapper, pinned by its distribution SHA-256. |
-| `fabrica.json` | Install and check commands used by the factory and CI. |
+| `fabrica.json` | Install and check commands used by the factory and local validation. |
 | `docs-manifest.json` | Documentation files the docs gate requires. |
-| `.github/` | CI wrapper and Dependabot configuration. |
+| `.github/` | Dependabot configuration (no GitHub Actions; validated locally). |
 
 ## Conventions
 

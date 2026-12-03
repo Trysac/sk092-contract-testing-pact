@@ -1,48 +1,54 @@
 # contract-testing-pact
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/sk092-contract-testing-pact/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/sk092-contract-testing-pact/actions/workflows/ci.yml)
-
-Write and review consumer-provider contract tests (Pact style) for Kotlin/Java services: interactions, matchers, provider states and verification. Reads sources and pact JSON files
-
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+Write and review consumer-provider contract tests (Pact style) for Kotlin/Java services.
+`pact-review` reads `*.pact.json` (v2, v3, v4), `*.kt` and `*.java` files and reports
+interactions, matchers, provider states and verification problems. It is deterministic,
+uses no network, reads no environment variables and never runs the analysed code.
 
 ## Install
 
-Maven coordinates `io.github.trysac:contract-testing-pact`. Until it is published to Maven Central, build
-it from a release tag through JitPack (`https://jitpack.io`), then
-declare in `build.gradle.kts`:
+Build the library jar with Gradle, then run the main class with the Kotlin standard library:
 
-```kotlin
-dependencies {
-    implementation("io.github.trysac:contract-testing-pact:0.1.0")
-}
+```
+java scripts/Gradle.java jar
+java -cp build/libs/contract-testing-pact-0.1.0.jar:kotlin-stdlib.jar \
+  io.github.trysac.contract_testing_pact.MainKt lint <path>
 ```
 
-Requires Java 21 or newer. No dependencies outside the Kotlin standard library.
+The examples below call it as `pact-review` (an alias for that command). The free Lite skill in
+`skill/contract-testing-pact/` needs no build: it is plain `sh` and `awk`.
 
 ## Usage
 
-```kotlin
-import io.github.trysac.contract_testing_pact.Text
+`pact-review lint <path> [--format json|md]`, where `<path>` is a file or a directory. The default
+format is `--format md`; `--format json` prints machine-readable output.
 
-// normalize trims surrounding whitespace and lower-cases the text.
-val name = Text.normalize("  Hello World ") // "hello world"
+```
+$ pact-review lint web.pact.json
+# pact-review report
 
-// Blank input is rejected explicitly instead of returning an empty string.
-Text.normalize("   ") // throws BlankInputException ("input is blank")
+Files scanned: 1
+Findings: 3
+
+| Rule | Severity | Location | Message |
+|---|---|---|---|
+| SK092-R05 | error | `web.pact.json:1` | provider 'orders-api' has no verification test in the scanned sources |
+| SK092-R02 | warning | `web.pact.json:4` | interaction 'get order' has no provider state; add providerStates (given) |
+| SK092-R04 | warning | `web.pact.json:4` | no error response (4xx/5xx) in this contract; add a failure interaction |
 ```
 
-## Documentation
+Rules: R01 literal where a type matcher belongs, R02 no provider state, R03 unused contract
+fields, R04 no 4xx/5xx case, R05 provider without verification test, R06 real sensitive data.
+See `docs/rules.md` and `docs/usage.md`.
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | no findings |
+| 1 | at least one finding |
+| 2 | usage error, unreadable input or invalid pact JSON |
 
 ## License
 
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+MIT.

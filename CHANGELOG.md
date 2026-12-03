@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add the `pact-review lint` CLI (rules SK092-R01 to R06, JSON and Markdown output), the Lite skill with sh/awk scripts, the PRO pack and docs.
 - Initial project structure from the factory utility template.

@@ -1,6 +1,8 @@
 ---
 name: contract-testing-pact
 description: "Write and review consumer-provider contract tests (Pact style) for Kotlin/Java services: interactions, matchers, provider states and verification. Reads sources and pact JSON files. Use when writing consumer contracts or verifying a provider against them."
+metadata:
+  version: "1.0.0"
 ---
 
 # Contract testing (Pact style)
@@ -11,6 +13,14 @@ description: "Write and review consumer-provider contract tests (Pact style) for
 - The project uses `au.com.dius.pact` or has `*.pact.json` files.
 - Hand-written HTTP mocks duplicate a contract.
 - Services broke each other after a deployment.
+
+## When NOT to use
+
+- Classifying breaking changes and versioning policy: use api-breaking-change-policy.
+- Running a Pact broker or the verification: the skill reads sources and pact files; run verification in your build.
+- Services outside Kotlin and Java: the lint targets those sources.
+- End-to-end or UI tests: contract tests cover service interfaces only.
+- Deciding which services to test first: use risk-based-test-strategy.
 
 ## Agent flow
 

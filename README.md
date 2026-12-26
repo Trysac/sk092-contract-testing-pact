@@ -18,6 +18,18 @@ java -cp build/libs/contract-testing-pact-0.1.0.jar:kotlin-stdlib.jar \
 The examples below call it as `pact-review` (an alias for that command). The free Lite skill in
 `skill/contract-testing-pact/` needs no build: it is plain `sh` and `awk`.
 
+## Use it in an agent
+
+The skill is the folder `skill/contract-testing-pact/`. Copy it to where your agent looks for skills; for Claude Code:
+
+```sh
+git clone --depth 1 https://github.com/Trysac/sk092-contract-testing-pact.git
+mkdir -p ~/.claude/skills
+cp -r sk092-contract-testing-pact/skill/contract-testing-pact ~/.claude/skills/
+```
+
+Start a new session and ask for the task ("Write a consumer contract.") or call it by name: `/contract-testing-pact`.
+
 ## Usage
 
 `pact-review lint <path> [--format json|md]`, where `<path>` is a file or a directory. The default
